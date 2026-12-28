@@ -35,22 +35,71 @@
 //  });
 
 // Creating Multiple Routes Using HTTP Module in Node.js
-const http = require('http')
+// const http = require('http')
+
+// http.createServer((req, res) => {
+//     if (req.url == "/") {
+//         res.write("Welcome to Home Page")
+//     }
+//     else if (req.url == "/login") {
+//         res.write("Welcome to login page.")
+//     }
+//     else {
+//         res.statusCode = 404;
+//         res.write("Page not Found , Sorry bro....!")
+//     }
+
+//     res.end()
+// }).listen(7000, () => {
+//     console.log("Server will run on port 7000");
+
+// });
+
+
+// Handling URL, HTTP Methods and JSON Response in Node.js
+
+
+
+const http = require('http');
 
 http.createServer((req, res) => {
-    if(req.url == "/"){
-        res.write("Welcome to Home Page")
+
+    // Set response header
+    res.setHeader("Content-Type", "application/json");
+
+    // Check URL and Method
+    if (req.url === "/" && req.method === "GET") {
+
+
+        res.end(JSON.stringify({
+            message: "Welcome to Home Page",
+            status: 200
+        }));
+
     }
-    else if(req.url == "/login"){
-        res.write("Welcome to login page.")
+
+    else if (req.url === "/login" && req.method === "GET") {
+
+
+        res.end(JSON.stringify({
+            message: "Welcome to login page.",
+            status: 200
+        }));
+
     }
-    else{
+
+    else {
+
         res.statusCode = 404;
-        res.write("Page not Found , Sorry bro....!")
+
+        res.end(JSON.stringify({
+            message: "Route Not Found"
+        }));
     }
 
-    res.end()
 }).listen(7000, () => {
-    console.log("Server will run on port 7000");
-
+    console.log("Server is running on port 7000");
 });
+
+
+
