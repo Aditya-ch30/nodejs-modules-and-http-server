@@ -365,12 +365,12 @@
 
 //---------Crud in file system-----------
 
-const fs = require('fs')
-const path = require('path')
+// const fs = require('fs')
+// const path = require('path')
 
-let pathDir = path.join(__dirname, "crud")        //Path ko jodna 
+// let pathDir = path.join(__dirname, "crud")        //Path ko jodna 
 // console.log(pathDir);
-let filePath = `${pathDir}/demo.txt`  //crud folder ke ander file banana
+// let filePath = `${pathDir}/demo.txt`  //crud folder ke ander file banana
 // console.log(filePath);
 // fs.writeFileSync(filePath, "Data inserted by node file system.")
 
@@ -400,3 +400,55 @@ let filePath = `${pathDir}/demo.txt`  //crud folder ke ander file banana
 
 
 // fs.unlinkSync(path.join(pathDir, "demo2.txt"))  //FILE DELETE KRNA
+// ------------------------------------------------------------------------------------------------
+
+// --------------process----------------------
+
+console.log(process.argv);
+// console.log(process.argv[0]);  
+// console.log(process.argv[1]);     //reserved keys[0,1]
+
+// console.log(process.argv[2]);            // add new value , in terminal (node index.js "aadi")
+
+
+// const fs = require('fs')
+// let data = process.argv
+// let filePath = __dirname + "/crud/" + data[3]
+
+// if (data[2] == "add") {
+//     fs.writeFileSync(filePath, data[4])
+//     console.log(data[4])
+// } else if (data[2] == "remove") {
+//     fs.unlinkSync(filePath)
+// } else {
+//     console.log("invalid cmd input");
+
+// }
+
+
+// for (index = 2; index < process.argv.length; index ++){
+//     console.log(process.argv[index]);
+
+// }
+
+
+// OR 
+// let result = process.argv.slice(2)     //It gives the value in array.
+// console.log(result);
+// ---------------------------------------------------------------------------------
+
+// QUESTION - find out the sum of 10 20 -5 30 40 after removing the negative(-) value .
+// node index.js 10 20 30 -5 40  - (In Terminal)
+let data = process.argv
+let sum = 0
+let result = process.argv.slice(2).flatMap((num) => {
+    return Number(num)
+
+});
+let dataa = result.filter(num => num > 0)
+console.log(dataa);
+
+dataa.forEach((num => {
+    sum = sum + num
+}));
+console.log(sum);
